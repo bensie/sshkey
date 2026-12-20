@@ -16,6 +16,16 @@ class KeyTest < Test::Unit::TestCase
     }
   end
 
+  def test_private_predicate
+    %w[rsa ecdsa ed25519].each do |type|
+      key = SSHKey.generate(type: type)
+      assert key.private?
+
+      public_only = SSHKey.new(key.public_key_object)
+      refute public_only.private?
+    end
+  end
+
   def test_private_key
     keys.each { |key, expected| assert_equal expected[:private_key], key.private_key }
   end
