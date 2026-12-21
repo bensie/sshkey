@@ -408,6 +408,12 @@ class SSHKey
     (type == "ed25519") ? openssh_private_key : key_object.to_pem
   end
 
+  # Fetch the private key (PEM format)
+  #
+  def private_key_pem
+    (type == "ed25519") ? key_object.private_to_pem : key_object.to_pem
+  end
+
   # Fetch the private key encrypted with the passphrase, in PKCS#8 PEM format
   # ("-----BEGIN ENCRYPTED PRIVATE KEY-----", AES-256-CBC with a PBKDF2-derived key)
   #

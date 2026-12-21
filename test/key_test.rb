@@ -147,7 +147,9 @@ class KeyTest < Test::Unit::TestCase
     assert_equal "h IN SSHFP 4 1 81c6ca94b65120daa794c428835eaff6f8613438\n" \
                  "h IN SSHFP 4 2 a1d14d76e5193a8bf51df812e62cbc3d0b5b0fdbb2bb7fbebd9828b7b7c7b149", key.sshfp("h")
     assert_match(/\A-----BEGIN OPENSSH PRIVATE KEY-----\n/, key.private_key)
+    assert_match(/\A-----BEGIN PRIVATE KEY-----\n/, key.private_key_pem)
     assert_equal ED25519_PUBLIC_KEY, SSHKey.new(key.private_key).ssh_public_key
+    assert_equal ED25519_PUBLIC_KEY, SSHKey.new(key.private_key_pem, comment: "ed25519@example.com").ssh_public_key
     assert_equal key.public_key, SSHKey.new(key.key_object.private_to_pem).public_key
   end
 end
