@@ -378,12 +378,40 @@ class SSHKey
       end
   end
 
+  # Does this key contain private key material?
+  # An SSHKey can be built from a public-only OpenSSL::PKey object, so this is not always true.
+  #
+  # For RSA, DSA and EC key objects, OpenSSL already provides a private? method:
+  # - OpenSSL::PKey::RSA
+  # - OpenSSL::PKey::DSA
+  # - OpenSSL::PKey::EC
+  #
+  # For Ed25519 key objects, no private? method exists, so ascertain by attempting to serialize the private key:
+  # - OpenSSL::PKey::PKey
+  #
+  # Returns true or false.
+  def private?
+    return key_object.private? if key_object.respond_to?(:private?)
+
+    key_object.private_to_der
+    true
+
+  rescue OpenSSL::PKey::PKeyError
+    false
+  end
+
   # Fetch the private key
   #
   # RSA, DSA and ECDSA keys are returned in PEM format. Ed25519 keys are returned in
   # OpenSSH format, since OpenSSH does not read Ed25519 keys in PEM format.
   def private_key
     (type == "ed25519") ? openssh_private_key : key_object.to_pem
+  end
+
+  # Fetch the private key (PEM format)
+  #
+  def private_key_pem
+    (type == "ed25519") ? key_object.private_to_pem : key_object.to_pem
   end
 
   # Fetch the private key encrypted with the passphrase, in PKCS#8 PEM format
