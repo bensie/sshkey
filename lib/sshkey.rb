@@ -48,7 +48,7 @@ class SSHKey
 
   DEFAULT_BITS = {
     "rsa" => 3072,
-    "ecdsa" => 256,
+    "ecdsa" => 384,
     "ed25519" => 256
   }.freeze
 

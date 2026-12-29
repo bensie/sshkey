@@ -31,7 +31,7 @@ class GenerateTest < Test::Unit::TestCase
   def test_generate_with_symbol_or_uppercase_type
     assert_equal "ed25519", SSHKey.generate(type: :ed25519).type
     assert_equal "ecdsa", SSHKey.generate(type: "ECDSA").type
-    assert_equal 256, SSHKey.generate(type: "ECDSA").bits
+    assert_equal 384, SSHKey.generate(type: "ECDSA").bits
   end
 
   def test_generate_with_passphrase
