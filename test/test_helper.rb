@@ -132,6 +132,14 @@ module Fixtures
     -----END PUBLIC KEY-----
   EOF
 
+  # Generated from ED25519_PRIVATE_KEY_PEM (in file id_ed25519.pem)
+  # openssl pkey -in id_ed25519.pem -outform PEM -pubout
+  PUBLIC_KEY5 = <<~EOF
+    -----BEGIN PUBLIC KEY-----
+    MCowBQYDK2VwAyEAGAvjDN8URJi2H/pzk2Nn3CRgljbunh0oVwpUh42v6Ck=
+    -----END PUBLIC KEY-----
+  EOF
+
   SSH_PUBLIC_KEY1 = "AAAAB3NzaC1yc2EAAAABIwAAAQEArfTA/lKVR84IMc9ZzXOCHr8DVtR8hzWuEVHF6KElavRHlk14g0SZu3m908Ejm/XF3EfNHjX9wN+62IMA0QBxkBMFCuLF+U/oeUs0NoDdAEKxjj4n6lq6Ss8aLct+anMy7D1jwvOLbcwV54w1d5JDdlZVdZ6AvHm9otwJq6rNpDgdmXY4HgC2nM9csFpuy0cDpL6fdJx9lcNL2RnkRC4+RMsIB+PxDw0j3vDi04dYLBXMGYjyeGH+mIFpL3PTPXGXwL2XDYXZ2H4SQX6bOoKmazTXq6QXuEB665njh1GxXldoIMcSshoJL0hrk3WrTOG22N2CQA+IfHgrXJ+A+QUzKQ=="
 
   SSH_PUBLIC_KEY2 = "AAAAB3NzaC1yc2EAAAABIwAAAQEAxl6TpN7uFiY/JZ8qDnD7UrxDP+ABeh2PVg8Du1LEgXNk0+YWCeP5S6oHklqaWeDlbmAs1oHsBwCMAVpMa5tgONOLvz4JgwgkiqQEbKR8ofWJ+LADUElvqRVGmGiNEMLI6GJWeneL4sjmbb8d6U+M53c6iWG0si9XE5m7teBQSsCl0Tk3qMIkQGw5zpJeCXjZ8KpJhIJRYgexFkGgPlYRV+UYIhxpUW90t0Ra5i6JOFYwq98k5S/6SJIZQ/A9F4JNzwLw3eVxZj0yVHWxkGz1+TyELNY1kOyMxnZaqSfGzSQJTrnIXpdweVHuYh1LtOgedRQhCyiELeSMGwio1vRPKw=="
@@ -140,7 +148,9 @@ module Fixtures
 
   SSH_PUBLIC_KEY4 = "AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEDgJjc1091zeQ0HRwWAoH5aLFZR3ejFAdZ/Z+ggoo71SQkBiQANKevt6PdXHMgNMx17lJ6NnjMwVA4IXzWWJx4="
 
-  SSH_PUBLIC_KEY_ED25519 = "AAAAC3NzaC1lZDI1NTE5AAAAIBrNsRCISAtKXV5OVxqV6unVcdis5Uh3oiC6B7CMB7HQ"
+  # Generated from ED25519_PRIVATE_KEY (in file id_ed25519)
+  # ssh-keygen -y -f id_ed25519 | awk '{print $2}'
+  SSH_PUBLIC_KEY_ED25519 = "AAAAC3NzaC1lZDI1NTE5AAAAIBgL4wzfFESYth/6c5NjZ9wkYJY27p4dKFcKVIeNr+gp"
 
   SSH_PUBLIC_KEY_ED25519_0_BYTE = "AAAAC3NzaC1lZDI1NTE5AAAAIADK9x9t3yQQH7h4OEJpUa7l2j7mcmKf4LAsNXHxNbSm"
 
@@ -164,7 +174,9 @@ module Fixtures
 
   KEY4_MD5_FINGERPRINT = "38:0b:0f:63:36:64:b6:f0:43:94:de:32:75:eb:57:68"
 
-  ED25519_MD5_FINGERPRINT = "6f:1a:8a:c1:4f:13:5c:36:6e:3f:be:eb:49:3b:8e:3e"
+  # Generated from ED25519_PRIVATE_KEY (in file id_ed25519)
+  # ssh-keygen -y -f id_ed25519 | ssh-keygen -E md5 -lf id_ed25519.pub | awk '{print $2}' | sed 's/MD5://'
+  ED25519_MD5_FINGERPRINT = "ef:8d:9f:2a:23:71:00:c4:0e:0f:98:5d:a0:f8:ec:52"
 
   ECDSA_256_MD5_FINGERPRINT = "d9:3a:7f:de:b2:65:04:ac:62:05:1a:1e:97:e9:2b:9d"
 
@@ -180,7 +192,9 @@ module Fixtures
 
   KEY4_SHA1_FINGERPRINT = "aa:b5:e6:62:27:87:b8:05:f6:d6:8f:31:dc:83:81:d9:8f:f8:71:29"
 
-  ED25519_SHA1_FINGERPRINT = "57:41:7c:d0:e2:53:28:87:7e:87:53:d4:69:ef:ef:63:ec:c0:0e:5e"
+  # Generated from ED25519_PRIVATE_KEY (in file id_ed25519)
+  # ssh-keygen -y -f id_ed25519 | ssh-keygen -E sha1 -lf - | sed -n 's/.*SHA1:\([^ ]*\).*/\1=/p' | base64 -d | xxd -p -c 20 | sed 's/../&:/g; s/:$//'
+  ED25519_SHA1_FINGERPRINT = "81:c6:ca:94:b6:51:20:da:a7:94:c4:28:83:5e:af:f6:f8:61:34:38"
 
   ECDSA_256_SHA1_FINGERPRINT = "94:e8:92:2b:1b:ec:49:de:ff:85:ea:6e:10:d6:8d:87:7a:67:40:ee"
 
@@ -196,7 +210,9 @@ module Fixtures
 
   KEY4_SHA256_FINGERPRINT = "foUpf1ox3KfG3eKgJxGoSdZFRxHPsBYJgfD+CMYky6Y"
 
-  ED25519_SHA256_FINGERPRINT = "gyzHUKl1eO8Bk1Cvn4joRgxRlXo1+1HJ3Vho/hAtKEg"
+  # Generated from ED25519_PRIVATE_KEY (in file id_ed25519)
+  # ssh-keygen -y -f id_ed25519 | ssh-keygen -lf - | awk '{sub(/^SHA256:/, "", $2); print $2}'
+  ED25519_SHA256_FINGERPRINT = "odFNduUZOov1HfgS5iy8PQtbD9uyu3++vZgot7fHsUk"
 
   ECDSA_256_SHA256_FINGERPRINT = "ncy2crhoL44R58GCZPQ5chPRrjlQKKgu07FDNelDmdk"
 
@@ -357,6 +373,15 @@ module Fixtures
     ---- END SSH2 PUBLIC KEY ----
   EOF
 
+  # Generated from ED25519_PRIVATE_KEY (in file id_ed25519)
+  # ssh-keygen -e -m RFC4716 -f id_ed25519 | sed 's/^Comment: .*/Comment: me@example.com/'
+  SSH2_PUBLIC_KEY5 = <<~EOF.rstrip
+    ---- BEGIN SSH2 PUBLIC KEY ----
+    Comment: me@example.com
+    AAAAC3NzaC1lZDI1NTE5AAAAIBgL4wzfFESYth/6c5NjZ9wkYJY27p4dKFcKVIeNr+gp
+    ---- END SSH2 PUBLIC KEY ----
+  EOF
+
   ENCRYPTED_PRIVATE_KEY = <<~EOF
     -----BEGIN RSA PRIVATE KEY-----
     Proc-Type: 4,ENCRYPTED
@@ -430,6 +455,29 @@ module Fixtures
     AAAEA0vbqjL+gkj67pk8Z0KA6qeKEBag6ydXxn8qcTn/bf8BgL4wzfFESYth/6c5NjZ9wk
     YJY27p4dKFcKVIeNr+gpAAAAE2VkMjU1MTlAZXhhbXBsZS5jb20BAg==
     -----END OPENSSH PRIVATE KEY-----
+  EOF
+
+  # Generated from ED25519_PRIVATE_KEY (in file id_ed25519) using Python via this bash script:
+  # #!/bin/bash
+  # python3 - id_ed25519 <<'PY'
+  # import sys
+  # from cryptography.hazmat.primitives.serialization import (
+  #     load_ssh_private_key, Encoding, PrivateFormat, NoEncryption
+  # )
+  #
+  # with open(sys.argv[1], "rb") as f:
+  #     key = load_ssh_private_key(f.read(), password=None)
+  #
+  # print(key.private_bytes(
+  #     Encoding.PEM,
+  #     PrivateFormat.PKCS8,
+  #     NoEncryption()
+  # ).decode(), end="")
+  # PY
+  ED25519_PRIVATE_KEY_PEM = <<~EOF
+    -----BEGIN PRIVATE KEY-----
+    MC4CAQAwBQYDK2VwBCIEIDS9uqMv6CSPrumTxnQoDqp4oQFqDrJ1fGfypxOf9t/w
+    -----END PRIVATE KEY-----
   EOF
 
   ED25519_ENCRYPTED_PRIVATE_KEY = <<~EOF
@@ -511,6 +559,7 @@ module Fixtures
     @key2 = SSHKey.new(SSH_PRIVATE_KEY2, comment: "me@example.com")
     @key3 = SSHKey.new(SSH_PRIVATE_KEY3, comment: "me@example.com")
     @key4 = SSHKey.new(SSH_PRIVATE_KEY4, comment: "me@example.com")
+    @key5 = SSHKey.new(ED25519_PRIVATE_KEY, comment: "me@example.com")
     @key_without_comment = SSHKey.new(SSH_PRIVATE_KEY1)
   end
 end

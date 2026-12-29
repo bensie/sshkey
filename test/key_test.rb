@@ -5,14 +5,16 @@ class KeyTest < Test::Unit::TestCase
 
   def keys
     {
-      @key1 => {private_key: SSH_PRIVATE_KEY1, public_key: PUBLIC_KEY1, ssh_public_key: SSH_PUBLIC_KEY1, typestr: "ssh-rsa", bits: 2048,
+      @key1 => {private_key: SSH_PRIVATE_KEY1, private_key_pem: SSH_PRIVATE_KEY1, public_key: PUBLIC_KEY1, ssh_public_key: SSH_PUBLIC_KEY1, typestr: "ssh-rsa", bits: 2048,
                 md5: KEY1_MD5_FINGERPRINT, sha1: KEY1_SHA1_FINGERPRINT, sha256: KEY1_SHA256_FINGERPRINT},
-      @key2 => {private_key: SSH_PRIVATE_KEY2, public_key: PUBLIC_KEY2, ssh_public_key: SSH_PUBLIC_KEY2, typestr: "ssh-rsa", bits: 2048,
+      @key2 => {private_key: SSH_PRIVATE_KEY2, private_key_pem: SSH_PRIVATE_KEY2, public_key: PUBLIC_KEY2, ssh_public_key: SSH_PUBLIC_KEY2, typestr: "ssh-rsa", bits: 2048,
                 md5: KEY2_MD5_FINGERPRINT, sha1: KEY2_SHA1_FINGERPRINT, sha256: KEY2_SHA256_FINGERPRINT},
-      @key3 => {private_key: SSH_PRIVATE_KEY3, public_key: PUBLIC_KEY3, ssh_public_key: SSH_PUBLIC_KEY3, typestr: "ssh-dss", bits: 1024,
+      @key3 => {private_key: SSH_PRIVATE_KEY3, private_key_pem: SSH_PRIVATE_KEY3, public_key: PUBLIC_KEY3, ssh_public_key: SSH_PUBLIC_KEY3, typestr: "ssh-dss", bits: 1024,
                 md5: KEY3_MD5_FINGERPRINT, sha1: KEY3_SHA1_FINGERPRINT, sha256: KEY3_SHA256_FINGERPRINT},
-      @key4 => {private_key: SSH_PRIVATE_KEY4, public_key: PUBLIC_KEY4, ssh_public_key: SSH_PUBLIC_KEY4, typestr: "ecdsa-sha2-nistp256", bits: 256,
-                md5: KEY4_MD5_FINGERPRINT, sha1: KEY4_SHA1_FINGERPRINT, sha256: KEY4_SHA256_FINGERPRINT}
+      @key4 => {private_key: SSH_PRIVATE_KEY4, private_key_pem: SSH_PRIVATE_KEY4, public_key: PUBLIC_KEY4, ssh_public_key: SSH_PUBLIC_KEY4, typestr: "ecdsa-sha2-nistp256", bits: 256,
+                md5: KEY4_MD5_FINGERPRINT, sha1: KEY4_SHA1_FINGERPRINT, sha256: KEY4_SHA256_FINGERPRINT},
+      @key5 => {private_key: ED25519_PRIVATE_KEY, private_key_pem: ED25519_PRIVATE_KEY_PEM, public_key: PUBLIC_KEY5, ssh_public_key: SSH_PUBLIC_KEY_ED25519, typestr: "ssh-ed25519", bits: 256,
+                md5: ED25519_MD5_FINGERPRINT, sha1: ED25519_SHA1_FINGERPRINT, sha256: ED25519_SHA256_FINGERPRINT},
     }
   end
 
@@ -27,7 +29,15 @@ class KeyTest < Test::Unit::TestCase
   end
 
   def test_private_key
-    keys.each { |key, expected| assert_equal expected[:private_key], key.private_key }
+    # ed25519 private keys contain a random checkint created at each encoding operation. This randomness prevents direct bytewise comparison.
+    keys.each { |key, expected| assert_equal expected[:private_key], key.private_key unless key.type == "ed25519" }
+
+    # Check that private keys survive a serialization/deserialization round trip
+    keys.each { |key, expected| assert_equal SSHKey.new(key.private_key).key_object.private_to_der, key.key_object.private_to_der }
+  end
+
+  def test_private_key_pem
+    keys.each { |key, expected| assert_equal expected[:private_key_pem], key.private_key_pem }
   end
 
   def test_public_key
@@ -80,6 +90,7 @@ class KeyTest < Test::Unit::TestCase
     assert_equal SSH2_PUBLIC_KEY2, @key2.ssh2_public_key({})
     assert_equal SSH2_PUBLIC_KEY3, @key3.ssh2_public_key({"Comment" => "1024-bit DSA with provided comment",
       "x-private-use-header" => "some value that is long enough to go to wrap around to a new line."})
+    assert_equal SSH2_PUBLIC_KEY5, @key5.ssh2_public_key
   end
 
   def test_directives
